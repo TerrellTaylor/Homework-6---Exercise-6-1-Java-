@@ -6,6 +6,8 @@ public class InvoiceApp {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String choice = "y";
+        String inputString = "";
+        String input = "";
 
         while (!choice.equalsIgnoreCase("n")) {
             // get the input from the user
@@ -13,7 +15,9 @@ public class InvoiceApp {
             String customerType = sc.nextLine();
             
             System.out.print("Enter subtotal:   ");
-            double subtotal = Double.parseDouble(sc.nextLine());
+            inputString = sc.nextLine();
+            input = inputString.replace("$", "");
+            double subtotal = Double.parseDouble(input);
 
             // get the discount percent
             double discountPercent = switch(customerType) {
